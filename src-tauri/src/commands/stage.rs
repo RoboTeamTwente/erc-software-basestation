@@ -1,8 +1,8 @@
-use tokio::net::UdpSocket;
+//use tokio::net::UdpSocket;
 use tauri::{AppHandle, Manager};    
 use crate::UdpServiceHandle;
 use crate::RoverAddress;
-use crate::network::sender;
+//use crate::network::sender;
 
 
 #[tauri::command]
@@ -28,7 +28,7 @@ pub async fn stop_going_on_stage(app: AppHandle) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn set_rover_profile(app: AppHandle, speed: i32, max_acceleration: u16, driving_time: u32) -> Result<(), String> {
+pub async fn set_rover_profile(app: tauri::AppHandle, speed: i32, max_acceleration: u16, driving_time: u32) -> Result<(), String> {
 
     let data = format!("profile {} {} {}", speed, max_acceleration, driving_time).into_bytes().to_vec();
 

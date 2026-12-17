@@ -102,6 +102,7 @@ pub fn stream_table() -> Vec<StreamSpec> {
 // ALL GENERATORS (complete coverage)
 // ─────────────────────────────────────────────────────────────
 
+#[allow(dead_code)] // The IMU stream is disabled in stream_table().
 fn gen_imu(t: f32) -> pb_envelope::Payload {
     let heading = (t * 0.008).sin() * 0.35;
 
@@ -121,6 +122,7 @@ fn gen_imu(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_gps(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::GpsInfo(SensorBoardGpsInfo {
         latitude:  15.0 + (t * 0.1).sin() as f64 * 10.0,  // reuse latitude as Y metres
@@ -138,6 +140,7 @@ fn gen_gps(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_arm_diag(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::ArmDiag(ArmBoardDiagnostics {
         state: arm_board_diagnostics::State::Operating as i32,
@@ -150,6 +153,7 @@ fn gen_arm_diag(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_ph(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::PhInfo(SensorBoardPhInfo {
         ph_value: 7.0 + (t * 0.05).sin() * 0.4,
@@ -160,6 +164,7 @@ fn gen_ph(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_arm_ctrl(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::ArmCtrl(ArmBoardControlSignals {
         control_gripper_rotation: (t * 0.3).sin() * 1.5,
@@ -173,6 +178,7 @@ fn gen_arm_ctrl(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_arm_feedback(t: f32) -> pb_envelope::Payload {
     let codes = [
         arm_board_movement_feedback::ArmError::AllOk,
@@ -187,6 +193,7 @@ fn gen_arm_feedback(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_arm_pos(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::ArmPos(ArmBoardActualPositions {
         jaw_open: (t * 0.3).sin() > 0.0,
@@ -199,6 +206,7 @@ fn gen_arm_pos(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_arm_target(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::ArmTarget(ArmBoardTargetMovement {
         target_x: (t * 0.1).cos() * 0.3,
@@ -210,12 +218,14 @@ fn gen_arm_target(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_arm_obstructions(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::ArmObstructions(ArmBoardObstructions {
         obstructions_list: (t * 0.2).sin().abs(),
     })
 }
 
+#[allow(dead_code)]
 fn gen_drive_diag(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::DriveDiag(DrivingBoardDiagnostics {
         state: driving_board_diagnostics::State::Operating as i32,
@@ -235,6 +245,7 @@ fn gen_drive_diag(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_drive_motor(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::DriveMotor(DrivingBoardMotorMessage {
         distance_to_go: (t * 0.05).sin() * 5.0 + 5.0,
@@ -242,12 +253,14 @@ fn gen_drive_motor(t: f32) -> pb_envelope::Payload {
     })
 }
 
+#[allow(dead_code)]
 fn gen_drive_progress(t: f32) -> pb_envelope::Payload {
     pb_envelope::Payload::DriveProgress(DrivingBoardMotorPeriodicProgress {
         distance_left: (10.0 - (t % 10.0)).max(0.0),
     })
 }
 
+#[allow(dead_code)]
 fn gen_sensor_diag(t: f32) -> pb_envelope::Payload {
     let heading = (t * 0.008).sin() * 0.35;
 

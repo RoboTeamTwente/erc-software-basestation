@@ -27,6 +27,7 @@ impl Throttle {
     }
 }
 
+#[allow(dead_code)]
 struct Throttles {
     imu: Throttle,
     gps: Throttle,

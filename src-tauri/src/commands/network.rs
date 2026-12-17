@@ -33,7 +33,6 @@ pub async fn send_ping_cmd(
 // FULL SIMULATOR
 #[tauri::command]
 pub async fn start_dummy_streams(
-    app: tauri::AppHandle,
     handle: State<'_, DummyStreamHandle>,
     rover_addr: State<'_, RoverAddress>,
 ) -> Result<(), String> {
@@ -61,7 +60,6 @@ pub async fn start_dummy_streams(
 
 #[tauri::command]
 pub async fn start_detection_sim(
-    app: tauri::AppHandle,
     handle: State<'_, DummyStreamHandle>,
     rover_addr: State<'_, RoverAddress>,
 ) -> Result<(), String> {
